@@ -5,6 +5,7 @@ import '../../models/publicacion.dart';
 import '../../models/usuario.dart';
 import '../../services/publicacion_service.dart';
 import '../../services/usuario_service.dart';
+import '../../services/auth_service.dart';
 import '../../widgets/custom_drawer.dart';
 
 class PublicacionListView extends StatefulWidget {
@@ -22,7 +23,16 @@ class _PublicacionListViewState extends State<PublicacionListView> {
   @override
   void initState() {
     super.initState();
+    _checkAuthentication();
     _loadUsuarioId();
+  }
+
+  Future<void> _checkAuthentication() async {
+    final authService = AuthService();
+    final isAuth = await authService.isAuthenticated();
+    if (!isAuth && mounted) {
+      context.go('/');
+    }
   }
 
   Future<void> _loadUsuarioId() async {
